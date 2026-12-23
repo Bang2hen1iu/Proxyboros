@@ -590,13 +590,12 @@ function initComparisonCarousel() {
 
     try {
       if (results.some((gltf, i) => paths[i] && !gltf)) throw new Error("Missing GLB");
-      const input = results[columns.findIndex((column) => column.dataset.method === "input")];
-      const bounds = input ? getSequenceBox(input.scene, input.animations) : new THREE.Box3();
-      const size = bounds.getSize(new THREE.Vector3());
-      // Shared framing margin also accommodates baseline motion outside Input.
-      bounds.expandByScalar(Math.max(size.x, size.y, size.z) * 0.1);
       results.forEach((gltf, i) => {
         if (!gltf) return;
+        const bounds = getSequenceBox(gltf.scene, gltf.animations);
+        const size = bounds.getSize(new THREE.Vector3());
+        // Shared framing margin accommodates animated motion and aligns each method onto a common center/scale.
+        bounds.expandByScalar(Math.max(size.x, size.y, size.z) * 0.1);
         normalizeModel(gltf.scene, bounds);
         applyModelMaterial(gltf.scene, columns[i].dataset.method === "input" ? "before" : "after", displayMode);
       });
@@ -617,6 +616,7 @@ function initComparisonCarousel() {
       status.hidden = Boolean(gltf);
       status.textContent = unavailable[i] ? "Unavailable" : "GLB to be added";
     });
+    resetComparisonView();
     clock.start();
     grid.setAttribute("aria-busy", "false");
     caseStatus.textContent = "";
@@ -646,6 +646,13 @@ function initComparisonCarousel() {
       showCase(0);
     });
   });
+  function resetComparisonView() {
+    syncingCamera = true;
+    viewers.forEach((viewer) => viewer.resetView?.());
+    syncingCamera = false;
+  }
+
+  carousel.querySelector("[data-reset-view]")?.addEventListener("click", resetComparisonView);
   carousel.querySelector("[data-case-prev]").addEventListener("click", () => showCase(currentIndex - 1, -1));
   carousel.querySelector("[data-case-next]").addEventListener("click", () => showCase(currentIndex + 1, 1));
   progress.addEventListener("change", () => showCase(Number(progress.value), Number(progress.value) < currentIndex ? -1 : 1));
@@ -813,6 +820,11 @@ function createModelComparisonViewer(container, index, clock = new THREE.Clock()
   return {
     camera,
     controls,
+    resetView() {
+      camera.position.set(0, 0, 3.7);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    },
     setMode(mode) {
       setModelMaterialMode(afterRoot, mode);
     },
@@ -1048,31 +1060,102 @@ function getClipSampleTimes(clip) {
     }
   });
 
-  return Array.from(times).sort((a, b) => a - b);
+  const sorted = Array.from(times).sort((a, b) => a - b);
+  const maxSamples = 25;
+  if (sorted.length <= maxSamples) return sorted;
+
+  const sampled = [];
+  for (let i = 0; i < maxSamples; i += 1) {
+    const idx = Math.round((i * (sorted.length - 1)) / (maxSamples - 1));
+    sampled.push(sorted[idx]);
+  }
+  return sampled;
 }
 
 function getAnimatedBox(group) {
   const box = new THREE.Box3();
   const point = new THREE.Vector3();
+  const morphPoint = new THREE.Vector3();
+  const skinVertex = new THREE.Vector3();
+  const skinned = new THREE.Vector3();
+  const bonePoint = new THREE.Vector3();
+  const boneMatrix = THREE.Matrix4 ? new THREE.Matrix4() : null;
   let hasSkinnedMesh = false;
 
-  group.updateWorldMatrix(true, true);
+  if (group.updateMatrixWorld) group.updateMatrixWorld(true);
+  else group.updateWorldMatrix?.(true, true);
+
   group.traverse((object) => {
     if (!object.isSkinnedMesh) return;
 
-    const positions = object.geometry.attributes.position;
+    const positions = object.geometry?.attributes?.position;
     if (!positions) return;
 
     hasSkinnedMesh = true;
-    object.skeleton.update();
+    if (object.bindMode === "attached" && object.bindMatrixInverse && object.matrixWorld) {
+      if (object.bindMatrixInverse.invert) {
+        object.bindMatrixInverse.copy(object.matrixWorld).invert();
+      } else if (object.bindMatrixInverse.getInverse) {
+        object.bindMatrixInverse.getInverse(object.matrixWorld);
+      }
+    }
+    object.skeleton?.update?.();
 
-    for (let index = 0; index < positions.count; index += 1) {
+    const skinIndex = object.geometry.attributes.skinIndex;
+    const skinWeight = object.geometry.attributes.skinWeight;
+    const morphPositions = object.geometry.morphAttributes?.position;
+    const morphInfluences = object.morphTargetInfluences;
+    const boneMatrices = object.skeleton?.boneMatrices;
+    const canManualSkin = Boolean(
+      boneMatrix && skinIndex && skinWeight && boneMatrices && object.bindMatrix && object.bindMatrixInverse
+    );
+    const step = positions.count > 1200 ? Math.floor(positions.count / 1200) : 1;
+
+    for (let index = 0; index < positions.count; index += step) {
       point.fromBufferAttribute(positions, index);
+
+      if (morphPositions?.length && morphInfluences?.length) {
+        for (let m = 0; m < morphPositions.length; m += 1) {
+          const influence = morphInfluences[m];
+          if (!influence) continue;
+          morphPoint.fromBufferAttribute(morphPositions[m], index);
+          point.addScaledVector(morphPoint, influence);
+        }
+      }
 
       if (object.boneTransform) {
         object.boneTransform(index, point);
       } else if (object.applyBoneTransform) {
         object.applyBoneTransform(index, point);
+      } else if (canManualSkin) {
+        skinVertex.copy(point).applyMatrix4(object.bindMatrix);
+        skinned.set(0, 0, 0);
+        let weightSum = 0;
+        const indices = [
+          skinIndex.getX(index),
+          skinIndex.getY(index),
+          skinIndex.getZ(index),
+          skinIndex.getW(index),
+        ];
+        const weights = [
+          skinWeight.getX(index),
+          skinWeight.getY(index),
+          skinWeight.getZ(index),
+          skinWeight.getW(index),
+        ];
+        for (let k = 0; k < 4; k += 1) {
+          const weight = weights[k];
+          if (!weight) continue;
+          const offset = indices[k] * 16;
+          if (offset < 0 || offset + 15 >= boneMatrices.length) continue;
+          boneMatrix.fromArray(boneMatrices, offset);
+          bonePoint.copy(skinVertex).applyMatrix4(boneMatrix);
+          skinned.addScaledVector(bonePoint, weight);
+          weightSum += weight;
+        }
+        if (weightSum > 0) {
+          point.copy(skinned).applyMatrix4(object.bindMatrixInverse);
+        }
       }
 
       point.applyMatrix4(object.matrixWorld);

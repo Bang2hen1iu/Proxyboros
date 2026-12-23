@@ -30,7 +30,7 @@ test("independent gallery datasets publish exactly the complete Input/Ours pairs
   }
 });
 
-test("page groups two accessible galleries and preserves the disabled video and Resources content", () => {
+test("page groups two accessible galleries and links Cite to the BibTeX entry", () => {
   const html = readFileSync(join(__dirname, "../index.html"), "utf8");
   const rendered = html.replace(/<!--[\s\S]*?-->/g, "");
   assert.equal((rendered.match(/Interactive Animation Gallery/g) || []).length, 1);
@@ -45,8 +45,17 @@ test("page groups two accessible galleries and preserves the disabled video and 
   }
   assert.equal((rendered.match(/data-gallery-prev/g) || []).length, 2);
   assert.equal((rendered.match(/data-gallery-next/g) || []).length, 2);
-  assert.match(rendered, /href="#details">Resources<\/a>/);
-  assert.match(rendered, /id="details"[\s\S]*?>Resources<\/p>\s*<p>\s*The paper, research code, video, and citation will be available here upon release\.\s*<\/p>/);
+  assert.doesNotMatch(rendered, /Resources|#details/);
+  assert.doesNotMatch(rendered.match(/<nav\b[\s\S]*?<\/nav>/)[0], /#bibtex/);
+  assert.match(rendered, /<span>Code<\/span>[\s\S]*?<\/button>\s*<a class="resource-button" href="#bibtex">\s*<svg[\s\S]*?<\/svg>\s*<span>Cite<\/span>/);
+  assert.match(rendered, /class="authors"[\s\S]*?Bangzhen Liu[\s\S]*?Yuxin Yao[\s\S]*?Dapeng Oliver Wu[\s\S]*?Junhui Hou[\s\S]*?City University of Hong Kong/);
+  assert.match(rendered, /href="https:\/\/openreview\.net\/forum\?id=NmcA9Wzeu7"[^>]*>[\s\S]*?<span>Paper<\/span>\s*<\/a>/);
+  assert.doesNotMatch(rendered, /anonymous|submission 2724/i);
+  const citationRaw = rendered.match(/<section id="bibtex"[\s\S]*?<pre><code[^>]*>([\s\S]*?)<\/code>/)[1];
+  const citation = citationRaw.replace(/<[^>]+>/g, "");
+  assert.match(citation, /^@inproceedings\{liu2027proxyboros,/);
+  assert.ok(citation.includes("Liu, Bangzhen and Yao, Yuxin and Wu, Dapeng Oliver and Hou, Junhui"));
+  assert.ok(citation.includes("https://openreview.net/forum?id=NmcA9Wzeu7"));
   assert.doesNotMatch(rendered, /Submission Notes|<section id="videos"|href="#videos"|<video\b/);
   assert.match(html, /<section id="videos"/);
 });

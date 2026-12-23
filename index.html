@@ -6,80 +6,256 @@
     <title>Proxyboros: Motion-Faithful Dynamic Self-Intersection Repair for Rigged Mesh Animations</title>
     <meta
       name="description"
-      content="Proxyboros: Motion-Faithful Dynamic Self-Intersection Repair for Rigged Mesh Animations. Anonymous submission 2724 with interactive results and visual comparisons."
+      content="Proxyboros (ICLR 2027): Motion-Faithful Dynamic Self-Intersection Repair for Rigged Mesh Animations. Paper, interactive 3D results, and visual comparisons."
     >
+    <meta name="author" content="Bangzhen Liu, Yuxin Yao, Dapeng Oliver Wu, Junhui Hou">
     <link rel="icon" type="image/png" href="assets/logo_boros.png">
-    <link rel="stylesheet" href="styles.css?v=20260924-1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    >
+    <link rel="stylesheet" href="styles.css?v=20261222-7">
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
-    <script src="script.js?v=20260924-1" defer></script>
+    <script src="script.js?v=20261222-2" defer></script>
+    <script src="effects.js?v=20261223-1" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Proxyboros, back to top">
-        <img src="assets/logo_boros.png" alt="" width="36" height="36">
-        <span>Proxyboros</span>
-      </a>
-      <nav class="nav" aria-label="Page sections">
-        <a href="#comparisons">Comparisons</a>
-        <a href="#models">3D Models</a>
-        <!-- <a href="#videos">Videos</a> -->
-        <a href="#details">Resources</a>
-      </nav>
-    </header>
+    <div class="scroll-thread" aria-hidden="true">
+      <div class="scroll-thread-bar" id="scroll-thread-bar"></div>
+    </div>
+
+    <div class="nav-shell">
+      <header class="site-header" id="site-header">
+        <a class="brand" href="#top" aria-label="Proxyboros, back to top">
+          <img src="assets/logo_boros.png" alt="" width="30" height="30">
+          <span>Proxyboros</span>
+        </a>
+        <nav class="nav" aria-label="Page sections">
+          <a href="#abstract" data-nav-link="abstract">Abstract</a>
+          <a href="#method-overview" data-nav-link="method-overview">Method</a>
+          <a href="#comparisons" data-nav-link="comparisons">Comparisons</a>
+          <a href="#models" data-nav-link="models">3D Models</a>
+        </nav>
+        <div class="header-right">
+          <a
+            class="nav-pill-cta nav-pill-cta--github"
+            href="javascript:void(0)"
+            aria-label="GitHub repository (coming soon)"
+            title="Code coming soon"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <img class="cityu-logo" src="assets/cityu.svg" alt="City University of Hong Kong" width="52" height="31">
+        </div>
+      </header>
+    </div>
 
     <main id="top">
-      <section class="hero section">
-        <h1>
-          <span class="title-line">Proxyboros: Motion-Faithful Dynamic</span>
-          <span class="title-line">Self-Intersection Repair for Rigged Mesh Animations</span>
-        </h1>
-        <p class="submission">Anonymous Submission 2724</p>
-        <div class="project-links" role="group" aria-label="Project materials, coming soon">
-          <!-- Replace each button with an anchor and its URL when the resource is available. -->
-          <button class="resource-button" type="button" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path d="M14 3H6v18h12V7z M14 3v5h4 M9 12h6 M9 16h6"/>
-            </svg>
-            <span>Paper</span><span class="resource-status">coming soon</span>
-          </button>
-          <button class="resource-button" type="button" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path d="m8 6-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/>
-            </svg>
-            <span>Code</span><span class="resource-status">coming soon</span>
-          </button>
+      <section class="hero">
+        <div class="hero-stage" id="hero-stage">
+          <canvas class="ouroboros-canvas" id="ouroboros-canvas" aria-hidden="true"></canvas>
+          <div class="hero-ambient" aria-hidden="true"></div>
+          <div class="hero-inner" id="hero-inner">
+            <h1 class="hero-title">
+              <span class="hero-wordmark">Proxyboros</span>
+              <span class="hero-subtitle">Motion-Faithful Dynamic Self-Intersection Repair for Rigged Mesh Animations</span>
+            </h1>
+
+            <p class="authors">
+              <span>Bangzhen Liu,</span>
+              <span>Yuxin Yao<sup>*</sup>,</span>
+              <span>Dapeng Oliver Wu,</span>
+              <span>Junhui Hou</span>
+            </p>
+            <div class="affiliation-block">
+              <p class="affiliation">City University of Hong Kong</p>
+              <p class="corr-note"><sup>*</sup>Corresponding author</p>
+            </div>
+
+            <p class="venue-line">ICLR 2027</p>
+
+            <p class="lead">
+              Proxyboros repairs dynamic self-intersections in rigged mesh
+              animations while preserving the original motion.
+            </p>
+
+            <div class="project-links" role="group" aria-label="Project materials">
+              <a class="resource-button resource-button--primary" href="https://openreview.net/forum?id=NmcA9Wzeu7" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M14 3H6v18h12V7z M14 3v5h4 M9 12h6 M9 16h6"/>
+                </svg>
+                <span>Paper</span>
+              </a>
+              <button class="resource-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                </svg>
+                <span>Code</span><span class="resource-status">coming soon</span>
+              </button>
+              <a class="resource-button" href="#bibtex">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 5h7v7c0 4-2 6-6 7v-3c2-1 3-2 3-4H3z M14 5h7v7c0 4-2 6-6 7v-3c2-1 3-2 3-4h-4z"/>
+                </svg>
+                <span>Cite</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <p class="lead">
-          <strong>Proxyboros</strong> repairs dynamic self-intersections in rigged mesh
-          animations while preserving the original motion.
-        </p>
+
+        <div class="hero-teaser" data-reveal>
+          <!-- Once your MP4 is ready at assets/videos/teaser.mp4, set data-teaser-src="assets/videos/teaser.mp4" -->
+          <div class="teaser-frame is-placeholder" id="teaser-frame" data-teaser-src="" data-spot>
+            <div class="teaser-viewport" id="teaser-viewport">
+              <div class="teaser-placeholder" id="teaser-placeholder">
+                <div class="teaser-placeholder-badge">
+                  <span class="teaser-play-glyph" aria-hidden="true">&#9654;</span>
+                  <span>Iterative Optimization Process · Video Placeholder</span>
+                </div>
+                <p class="teaser-placeholder-copy">
+                  16-frame sequence visualization: each optimization step produces an intermediate proxy mesh, which the rigged sequence progressively absorbs until self-intersections are resolved.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="teaser-toggle"
+                id="teaser-toggle"
+                aria-label="Pause teaser video"
+                hidden
+              >
+                <span class="teaser-toggle-label">Pause</span>
+              </button>
+              <div class="teaser-progress" aria-hidden="true">
+                <div class="teaser-progress-bar" id="teaser-progress-bar"></div>
+              </div>
+            </div>
+
+            <p class="teaser-caption">
+              Iterative repair progression across frames: at each optimization step, the rigged sequence aligns to and absorbs the explored proxy mesh, converging toward a collision-free animation.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section id="abstract" class="section abstract-section">
-        <h2>Abstract</h2>
+      <section id="abstract" class="section abstract-section" data-reveal>
+        <div class="abstract-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-diamond" aria-hidden="true">&#9671;</span> Paper</p>
+            <h2 class="editorial-h2"><em>Abstract</em></h2>
+          </div>
+          <a
+            class="iclr-paper-link"
+            href="https://openreview.net/forum?id=NmcA9Wzeu7"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-spot
+          >
+            <div>
+              <span class="paper-link-kicker">ICLR 2027</span>
+              <span class="paper-link-title">Paper</span>
+            </div>
+            <span class="paper-link-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
         <p class="abstract-copy">
           Physically plausible animation of rigged shapes is essential for realistic and high-quality 3D content creation. However, motion sequences produced by existing generation models often exhibit surface collisions and self-intersections, resulting in physically implausible geometry and noticeable visual artifacts. Resolving these invalid surface geometries while faithfully preserving the spatiotemporal characteristics of the original motion remains a challenging yet under-explored problem. To address this, we propose <strong>Proxyboros</strong>, an optimization framework for dynamic self-intersection repair that alternates mesh-space repair with rig-space pose adaptation to progressively guide the evolving rig toward temporally coherent skeletal motion. Within each step, <strong>Mesh-Space Proxy Exploration</strong> first extracts intermediate geometric proxies that capture local repair tendencies before independent repairs crystallize into temporally inconsistent static solutions. <strong>Proxy-Guided Pose Adaptation</strong> then incorporates this guidance into a temporally coupled skeletal trajectory using surface-aware proxy guidance, absorbing stable surface-separation cues while relaxing ambiguous local displacements. Experiments on SMPL-H sequences and diverse non-SMPL rigged models demonstrate consistent improvements over state-of-the-art methods in repair quality, pose preservation, and motion fidelity, with robust generalization across heterogeneous mesh and skeleton topologies.
         </p>
       </section>
 
       <section id="method-overview" class="section method-overview-section">
-        <h2>Method Overview</h2>
-        <figure class="method-overview-figure">
-          <img src="assets/method overview.png" width="3039" height="1238" decoding="async"
-            alt="Proxyboros alternates mesh-space proxy exploration and proxy-guided pose adaptation to repair a rigged motion sequence.">
+        <div class="method-intro" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-diamond" aria-hidden="true">&#9671;</span> How It Works</p>
+          <p class="statement" data-statement>
+            Explore in mesh space, adapt in rig space — Proxyboros alternates local proxy exploration with temporally coupled pose adaptation to turn collisions into <em>motion-faithful skeletal animation.</em>
+          </p>
+        </div>
+
+        <figure class="method-overview-figure" data-reveal>
+          <div class="figure-frame" data-spot>
+            <img src="assets/method overview.png" width="3039" height="1238" decoding="async"
+              alt="Proxyboros alternates mesh-space proxy exploration and proxy-guided pose adaptation to repair a rigged motion sequence.">
+          </div>
           <figcaption>
             Overview of <strong>Proxyboros</strong>. Each iteration first explores self-intersection repair directions and retains the intermediate geometry as a proxy. The proxy then drives pose adaptation under temporal B-spline controls and surface-aware geometric guidance. The resulting rigged sequence initiates the next round, gradually converting local repair directions into consistent skeletal motion.
           </figcaption>
         </figure>
+
+        <div class="method-pillars" data-stagger>
+          <article class="pillar-card" data-spot>
+            <div class="pillar-head">
+              <p class="bento-kicker">01 · MSPE</p>
+              <h3>Mesh-Space <em>Proxy Exploration</em></h3>
+            </div>
+            <p class="bento-copy">
+              Short-horizon <code>φ_sTPE</code> exploration extracts intermediate proxies capturing local separation directions before static per-frame fixes crystallize.
+            </p>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 280 86" fill="none">
+                <path d="M 24 62 Q 112 24, 186 58" stroke="#c8d4ee" stroke-width="1.8"/>
+                <path d="M 68 22 Q 140 66, 232 26" stroke="#7f4ec4" stroke-width="1.8" stroke-dasharray="4 4"/>
+                <path d="M 140 50 L 140 24" stroke="#2480d4" stroke-width="2.1" stroke-linecap="round"/>
+                <polygon points="140,18 135,27 145,27" fill="#2480d4"/>
+                <circle cx="140" cy="52" r="4" fill="#e14b65"/>
+                <circle cx="140" cy="20" r="3.5" fill="#2480d4"/>
+                <text x="196" y="68" fill="#2480d4" font-family="JetBrains Mono, monospace" font-size="10">proxy Ṽ^(r)</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="pillar-card" data-spot>
+            <div class="pillar-head">
+              <p class="bento-kicker">02 · PGPA</p>
+              <h3>Temporal <em>B-Spline Rigging</em></h3>
+            </div>
+            <p class="bento-copy">
+              Skeletal updates are coupled across frames through Cubic B-spline controls <code>C_m</code>, eliminating jitter while preserving original timing.
+            </p>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 280 86" fill="none">
+                <path d="M 18 58 Q 56 22, 96 50 T 178 40 T 262 52" stroke="#d8ddf0" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <path d="M 18 56 C 64 34, 110 30, 148 45 C 186 60, 224 42, 262 48" stroke="#4e53c8" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="88" cy="36" r="4.8" fill="#ffffff" stroke="#2480d4" stroke-width="2.2"/>
+                <circle cx="192" cy="50" r="4.8" fill="#ffffff" stroke="#7f4ec4" stroke-width="2.2"/>
+                <text x="88" y="22" text-anchor="middle" fill="#2480d4" font-family="JetBrains Mono, monospace" font-size="9.5">C_m1</text>
+                <text x="192" y="72" text-anchor="middle" fill="#7f4ec4" font-family="JetBrains Mono, monospace" font-size="9.5">C_m2</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="pillar-card" data-spot>
+            <div class="pillar-head">
+              <p class="bento-kicker">03 · Alignment</p>
+              <h3>Surface-Aware <em>Guidance</em></h3>
+            </div>
+            <p class="bento-copy">
+              Tangent-plane alignment absorbs stable separation cues via <code>L_sag</code> while relaxing ambiguous local displacements with <code>L_pose</code>.
+            </p>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 280 86" fill="none">
+                <path d="M 30 62 Q 140 42, 250 62" stroke="#4e53c8" stroke-width="2"/>
+                <path d="M 34 26 Q 140 46, 246 26" stroke="#7f4ec4" stroke-width="2"/>
+                <line x1="78" y1="43" x2="202" y2="43" stroke="#199470" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <path d="M 140 43 L 140 24" stroke="#199470" stroke-width="1.9" stroke-linecap="round"/>
+                <polygon points="140,19 136,26 144,26" fill="#199470"/>
+                <text x="208" y="47" fill="#199470" font-family="JetBrains Mono, monospace" font-size="9.5">L_sag + L_pose</text>
+              </svg>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section id="comparisons" class="section">
-        <div class="section-heading">
+      <section id="comparisons" class="section comparisons-section">
+        <div class="section-heading" data-reveal>
           <div>
-            <p class="section-kicker">Qualitative Comparisons</p>
-            <h2>Method Comparisons</h2>
+            <p class="section-kicker"><span class="eyebrow-diamond" aria-hidden="true">&#9671;</span> Qualitative Comparisons</p>
+            <h2 class="editorial-h2">Method <em>Comparisons</em></h2>
           </div>
           <div class="comparison-groups" role="group" aria-label="Mesh type">
             <button type="button" data-case-group="smpl-h" aria-pressed="true" aria-controls="comparison-panel">SMPL-H</button>
@@ -87,7 +263,7 @@
           </div>
         </div>
 
-        <div id="comparison-panel" class="case-carousel" aria-label="Five-method mesh comparison">
+        <div id="comparison-panel" class="case-carousel" aria-label="Five-method mesh comparison" data-reveal>
           <div class="case-controls">
             <button type="button" class="case-arrow" data-case-prev aria-label="Previous comparison case">&#8592;</button>
             <input class="case-progress" type="range" min="0" max="9" value="0" step="1" aria-label="Comparison case">
@@ -96,10 +272,13 @@
           </div>
           <div class="case-info-row">
             <p class="case-caption" aria-live="polite" aria-atomic="true">Motion Case 01</p>
-            <div class="comparison-mode" role="group" aria-label="Comparison display mode">
-              <span>Mode</span>
-              <button type="button" data-display-mode="normal" aria-pressed="true">Normal</button>
-              <button type="button" data-display-mode="texture" aria-pressed="false">Texture</button>
+            <div class="case-info-actions">
+              <div class="comparison-mode" role="group" aria-label="Comparison display mode">
+                <span>Mode</span>
+                <button type="button" data-display-mode="normal" aria-pressed="true">Normal</button>
+                <button type="button" data-display-mode="texture" aria-pressed="false">Texture</button>
+              </div>
+              <button type="button" class="case-reset-view" data-reset-view>Reset View</button>
             </div>
           </div>
           <p class="case-status" role="status" aria-atomic="true"></p>
@@ -148,10 +327,10 @@
         </div>
       </section>
 
-      <section id="models" class="section">
-        <p class="section-kicker">Interactive Animation Gallery</p>
+      <section id="models" class="section models-section">
+        <p class="section-kicker" data-reveal><span class="eyebrow-diamond" aria-hidden="true">&#9671;</span> Interactive Animation Gallery</p>
 
-        <div class="gallery-block" data-gallery-group="smpl-h">
+        <div class="gallery-block" data-gallery-group="smpl-h" data-reveal>
           <div class="section-heading">
             <h2>SMPL-H Repaired Animations</h2>
             <p>Explore Original / Repaired splits.</p>
@@ -166,7 +345,7 @@
           <p class="gallery-count"></p>
         </div>
 
-        <div class="gallery-block" data-gallery-group="non-smpl">
+        <div class="gallery-block" data-gallery-group="non-smpl" data-reveal>
           <div class="section-heading">
             <h2>non-SMPL-H Repaired Animations</h2>
             <p>Explore Original / Repaired splits.</p>
@@ -226,17 +405,49 @@
       </section>
       -->
 
-      <section id="details" class="section details-section">
-        <p class="section-kicker">Resources</p>
-        <p>
-          The paper, research code, video, and citation will be available here upon release.
-        </p>
+      <section id="bibtex" class="section bibtex-section" data-reveal>
+        <div class="bibtex-layout">
+          <div class="bibtex-intro">
+            <p class="eyebrow"><span class="eyebrow-diamond" aria-hidden="true">&#9671;</span> Citation</p>
+            <h2 class="editorial-h2">Cite <em>Proxyboros.</em></h2>
+            <p class="bibtex-note">
+              If you find Proxyboros useful in your research, please cite our paper.
+            </p>
+          </div>
+
+          <div class="bibtex-card" data-spot>
+            <button type="button" class="copy-bibtex-btn" id="copy-bibtex-btn" aria-label="Copy BibTeX citation" title="Copy BibTeX">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+            <pre><code id="bibtex-code"><span class="bib-type">@inproceedings</span>{<span class="bib-key">liu2027proxyboros</span>,
+  <span class="bib-field">title</span> = {<span class="bib-val">{{Proxyboros}: Motion-Faithful Dynamic Self-Intersection Repair for Rigged Mesh Animations}</span>},
+  <span class="bib-field">author</span> = {<span class="bib-val">Liu, Bangzhen and Yao, Yuxin and Wu, Dapeng Oliver and Hou, Junhui</span>},
+  <span class="bib-field">booktitle</span> = {<span class="bib-val">International Conference on Learning Representations</span>},
+  <span class="bib-field">year</span> = {<span class="bib-val">2027</span>},
+  <span class="bib-field">url</span> = {<span class="bib-val">https://openreview.net/forum?id=NmcA9Wzeu7</span>}
+}</code></pre>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <span>Anonymous visual supplement</span>
-      <a href="#top">Back to top</a>
+    <footer class="site-footer">
+      <div class="footer-watermark" aria-hidden="true">Proxyboros</div>
+      <div class="footer">
+        <span class="footer-copy">Proxyboros · City University of Hong Kong</span>
+        <div class="footer-links">
+          <a href="https://openreview.net/forum?id=NmcA9Wzeu7" target="_blank" rel="noopener noreferrer">Paper</a>
+          <a href="#comparisons">Comparisons</a>
+          <a href="#models">3D Models</a>
+          <a href="#top">Back to top &#8593;</a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

@@ -150,10 +150,10 @@ test("five-method cases switch atomically, wrap, and ignore stale loads", async 
   assert.deepEqual(ids(), expected(1));
   assert.ok(columns.every((column) => column.status.hidden));
   assert.equal(count.textContent, `01 / ${caseCount}`);
-  assert.deepEqual(bounded, ["case-1-input"], "compute only Input bounds once");
+  assert.deepEqual(bounded, expected(1), "compute per-method animated bounds so every column aligns and scales cleanly");
   assert.equal(normalized.length, 5);
-  assert.equal(normalized[0].bounds.margin, 0.2, "shared margin is 10% of Input extent on each side");
-  assert.ok(normalized.every((item) => item.bounds === normalized[0].bounds), "all methods receive the same bounds object");
+  assert.ok(normalized.every((item) => item.bounds.margin === 0.2), "each method receives 10% margin of its own extent");
+  assert.deepEqual(normalized.map((item) => item.bounds.reference), expected(1), "each method uses its own bounds object");
 
   assert.deepEqual(preparedModes, ["normal", "normal", "normal", "normal", "normal"]);
   const beforeToggle = requests.length;
@@ -177,7 +177,7 @@ test("five-method cases switch atomically, wrap, and ignore stale loads", async 
   assert.equal(count.textContent, `02 / ${caseCount}`);
   assert.equal(caption.textContent, "Motion Case 02");
   assert.doesNotMatch(caption.textContent + status.textContent, /\d{6}_135/);
-  assert.deepEqual(bounded, ["case-1-input", "case-2-input"], "one Input computation for each loaded case");
+  assert.deepEqual(bounded, [...expected(1), ...expected(2)], "recompute per-method bounds for each loaded case");
   assert.equal(status.textContent, "");
 
   next();
@@ -345,7 +345,7 @@ test("material modes preserve texture references and dispose shared resources on
 
 test("research overview preserves supplied prose, figure and section order", () => {
   const html = readFileSync(join(__dirname, "../index.html"), "utf8");
-  const sections = ["abstract", "method-overview", "comparisons", "models", "details"].map((id) => html.indexOf(`<section id="${id}"`));
+  const sections = ["abstract", "method-overview", "comparisons", "models", "bibtex"].map((id) => html.indexOf(`<section id="${id}"`));
   assert.ok(sections.every((offset, i) => offset >= 0 && (i === 0 || offset > sections[i - 1])));
   const abstract = html.match(/<p class="abstract-copy">([\s\S]*?)<\/p>/)[1];
   const caption = html.match(/<figcaption>([\s\S]*?)<\/figcaption>/)[1];
@@ -359,4 +359,81 @@ test("research overview preserves supplied prose, figure and section order", () 
   assert.doesNotMatch(abstract + caption, /\\textbf|\d{6}_135/);
   assert.match(html, /src="assets\/method overview.png" width="3039" height="1238"/);
   assert.ok(existsSync(join(__dirname, "../assets/method overview.png")));
+});
+
+test("getAnimatedBox applies r128 linear blend skinning and morph targets when boneTransform is absent", () => {
+  class Vector3 {
+    constructor(x = 0, y = 0, z = 0) { this.set(x, y, z); }
+    set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
+    copy(v) { return this.set(v.x, v.y, v.z); }
+    fromBufferAttribute(attr, index) { return this.set(attr.getX(index), attr.getY(index), attr.getZ(index)); }
+    addScaledVector(v, s) { this.x += v.x * s; this.y += v.y * s; this.z += v.z * s; return this; }
+    applyMatrix4(m) {
+      const e = m.elements;
+      const x = this.x, y = this.y, z = this.z;
+      const w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
+      this.x = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w;
+      this.y = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w;
+      this.z = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
+      return this;
+    }
+  }
+  class Matrix4 {
+    constructor() { this.elements = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+    fromArray(arr, offset = 0) { this.elements = Array.from(arr.slice(offset, offset + 16)); return this; }
+    copy(m) { this.elements = m.elements.slice(); return this; }
+    invert() {
+      const e = this.elements;
+      this.elements = [1,0,0,0, 0,1,0,0, 0,0,1,0, -e[12],-e[13],-e[14],1];
+      return this;
+    }
+  }
+  class Box3 {
+    constructor() { this.min = new Vector3(Infinity, Infinity, Infinity); this.max = new Vector3(-Infinity, -Infinity, -Infinity); }
+    expandByPoint(p) {
+      this.min.x = Math.min(this.min.x, p.x); this.min.y = Math.min(this.min.y, p.y); this.min.z = Math.min(this.min.z, p.z);
+      this.max.x = Math.max(this.max.x, p.x); this.max.y = Math.max(this.max.y, p.y); this.max.z = Math.max(this.max.z, p.z);
+      return this;
+    }
+  }
+  const vecAttr = (rows) => ({
+    count: rows.length,
+    getX: (i) => rows[i][0], getY: (i) => rows[i][1], getZ: (i) => rows[i][2], getW: (i) => rows[i][3] ?? 0,
+  });
+  const boneTranslate = (dx, dy, dz) => [1,0,0,0, 0,1,0,0, 0,0,1,0, dx,dy,dz,1];
+  const worldMat = new Matrix4(); worldMat.elements[12] = 1; // +1 on X
+  const bindMat = new Matrix4();
+  const bindInv = new Matrix4();
+  const mesh = {
+    isSkinnedMesh: true,
+    bindMode: "attached",
+    matrixWorld: worldMat,
+    bindMatrix: bindMat,
+    bindMatrixInverse: bindInv,
+    morphTargetInfluences: [0.5],
+    skeleton: {
+      updated: false,
+      boneMatrices: [...boneTranslate(2, 0, 0), ...boneTranslate(0, 4, 0)],
+      update() { this.updated = true; },
+    },
+    geometry: {
+      attributes: {
+        position: vecAttr([[0, 0, 0]]),
+        skinIndex: vecAttr([[0, 1, 0, 0]]),
+        skinWeight: vecAttr([[0.5, 0.5, 0, 0]]),
+      },
+      morphAttributes: {
+        position: [vecAttr([[0, 0, 6]])],
+      },
+    },
+  };
+  const group = { updateMatrixWorld() {}, traverse(fn) { fn(mesh); } };
+  const context = vm.createContext({ window: {}, THREE: { Box3, Vector3, Matrix4 } });
+  vm.runInContext(readFileSync(join(__dirname, "../script.js"), "utf8"), context);
+  const box = context.getAnimatedBox(group);
+  // morph: (0,0,0) + 0.5*(0,0,6) = (0,0,3); skinning: 0.5*(2,0,3) + 0.5*(0,4,3) = (1,2,3)
+  // attached bindMatrixInverse cancels worldMat (+1 on X) then matrixWorld re-applies it -> (1,2,3)
+  assert.equal(mesh.skeleton.updated, true);
+  assert.deepEqual([box.min.x, box.min.y, box.min.z], [1, 2, 3]);
+  assert.deepEqual([box.max.x, box.max.y, box.max.z], [1, 2, 3]);
 });
