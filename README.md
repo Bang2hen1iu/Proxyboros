@@ -266,6 +266,6 @@ This codebase builds on [ISIR](https://github.com/wonjongg/instant-mesh-intersec
 
 ## License
 
-This repository is released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`).
+This repository is released under [MITNC-1.0](LICENSE).
 
 
