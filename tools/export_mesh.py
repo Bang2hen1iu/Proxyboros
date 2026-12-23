@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Blender exporter for 3-way comparison (initial/best/final) or standalone repaired GLB."""
 
 from __future__ import annotations

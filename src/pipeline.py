@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Progressive Mesh-Rig Optimization (PMRO) alternating mesh-space and rig-space stages."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Unified single-sample and multi-GPU batch evaluation CLI for Proxyboros."""
 
 from __future__ import annotations

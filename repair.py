@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Run Proxyboros dynamic self-intersection repair on a dataset (or selected samples)."""
 
 import argparse

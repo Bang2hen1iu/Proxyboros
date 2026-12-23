@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Load rigged animation sequences and write Proxyboros sequence checkpoints."""
 
 from __future__ import annotations

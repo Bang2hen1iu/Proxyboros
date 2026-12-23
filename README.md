@@ -5,7 +5,7 @@
 <p>
   <a href="https://openreview.net/forum?id=NmcA9Wzeu7&noteId=FFmtf7fJQh"><img src="https://img.shields.io/badge/%F0%9F%93%84%20Paper-OpenReview-b31b1b.svg?style=flat-square" alt="Paper"></a>
   <a href="https://anonymousiclr2724.github.io/Proxyboros"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project%20Page-Demo-2ea44f.svg?style=flat-square" alt="Project Page"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/%C2%A9%20License-MITNC--1.0-f59e0b.svg?style=flat-square" alt="License: MITNC-1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red.svg" alt="License: MITNC-1.0"></a>
 </p>
 
 </div>
@@ -13,7 +13,7 @@
 This repository contains the official implementation of the following paper:
 
 > **[Proxyboros: Motion-Faithful Dynamic Self-Intersection Repair for Rigged Mesh Animations (ICLR 2027)](https://openreview.net/forum?id=NmcA9Wzeu7&noteId=FFmtf7fJQh)**<br>
-> Bangzhen Liu, Yuxin Yao*, Dapeng Wu, Junhui Hou
+> Bangzhen Liu, Yuxin Yao*, Dapeng Wu, Junhui Hou (*Corresponding author)
 
 ## Overview
 

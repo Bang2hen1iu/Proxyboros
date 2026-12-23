@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Opt-in stage wall timing; CUDA synchronization is confined to profiling."""
 
 from contextlib import contextmanager, nullcontext

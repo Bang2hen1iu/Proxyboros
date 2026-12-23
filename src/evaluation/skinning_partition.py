@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Continuous skinning-weight surface partitioning and boundary capping for PVR."""
 
 from __future__ import annotations

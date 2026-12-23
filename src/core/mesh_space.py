@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Mesh-Space Proxy Exploration (MSPE) in differential Laplacian coordinates."""
 
 from __future__ import annotations

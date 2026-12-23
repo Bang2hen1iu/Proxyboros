@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Rig-Space Proxy-Guided Pose Adaptation (PGPA) with B-spline pose controls."""
 
 from __future__ import annotations

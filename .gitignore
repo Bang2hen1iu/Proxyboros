@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 data/
 results/
+*.npz
 *.pt
 *.glb
 *.obj

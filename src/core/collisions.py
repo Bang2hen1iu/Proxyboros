@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """BVH self-intersection detection and T-pose component whitelist helpers."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Quantitative evaluation metrics for Proxyboros (PVR, IFR, SRS, VD, VAD, VAM)."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Extract rigged mesh and skeletal animation from GLB/GLTF/FBX into Proxyboros NPZ format."""
 
 from __future__ import annotations

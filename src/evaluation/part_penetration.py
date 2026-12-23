@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Volumetric part-penetration estimation for Penetration Volume Reduction (PVR)."""
 
 from __future__ import annotations

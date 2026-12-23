@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Differentiable forward kinematics, optional pose correctives, and linear blend skinning."""
 
 from __future__ import annotations

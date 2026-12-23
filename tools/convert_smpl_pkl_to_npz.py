@@ -1,4 +1,7 @@
 #!/usr/bin/env python
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# Copyright (c) 2026 Bangzhen Liu
+
 """Convert a trusted SMPL pickle (.pkl) to plain NumPy arrays (.npz); requires NumPy, SciPy, Chumpy."""
 
 import argparse
