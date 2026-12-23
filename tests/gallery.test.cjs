@@ -47,7 +47,8 @@ test("page groups two accessible galleries and links Cite to the BibTeX entry", 
   assert.equal((rendered.match(/data-gallery-next/g) || []).length, 2);
   assert.doesNotMatch(rendered, /Resources|#details/);
   assert.doesNotMatch(rendered.match(/<nav\b[\s\S]*?<\/nav>/)[0], /#bibtex/);
-  assert.match(rendered, /<span>Code<\/span>[\s\S]*?<\/button>\s*<a class="resource-button" href="#bibtex">\s*<svg[\s\S]*?<\/svg>\s*<span>Cite<\/span>/);
+  assert.match(rendered, /<a class="resource-button" href="https:\/\/github\.com\/Bang2hen1iu\/Proxyboros"[^>]*>[\s\S]*?<span>Code<\/span>\s*<\/a>\s*<a class="resource-button" href="#bibtex">\s*<svg[\s\S]*?<\/svg>\s*<span>Cite<\/span>/);
+  assert.doesNotMatch(rendered, /coming soon/i);
   assert.match(rendered, /class="authors"[\s\S]*?Bangzhen Liu[\s\S]*?Yuxin Yao[\s\S]*?Dapeng Oliver Wu[\s\S]*?Junhui Hou[\s\S]*?City University of Hong Kong/);
   assert.match(rendered, /href="https:\/\/openreview\.net\/forum\?id=NmcA9Wzeu7"[^>]*>[\s\S]*?<span>Paper<\/span>\s*<\/a>/);
   assert.doesNotMatch(rendered, /anonymous|submission 2724/i);

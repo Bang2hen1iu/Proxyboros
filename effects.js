@@ -208,16 +208,16 @@
       return { x, y, z, tx, ty, nx, ny, theta, s: wrapS };
     }
 
-    // Sculptural anatomical radius profile: u=0 at neck -> slight back swell -> smooth pointed tail at u=1
+    // Sculptural anatomical radius profile: u=0 at neck -> sleek subtle swell -> balanced tapered tail at u=1
     function bodyRadius(u) {
       const base = 13.5 * scaleUnit;
-      if (u < 0.28) {
-        const w = u / 0.28;
-        return base * (0.94 + 0.34 * Math.sin(w * Math.PI * 0.5));
+      if (u < 0.20) {
+        const w = u / 0.20;
+        return base * (0.94 + 0.10 * Math.sin(w * Math.PI * 0.5));
       }
-      const v = (u - 0.28) / 0.72;
-      // Graceful continuous taper down to razor-clean pointed tail tip
-      return Math.max(0.65, base * 1.28 * Math.pow(1 - v, 1.38));
+      const v = (u - 0.20) / 0.80;
+      // Sleek continuous taper that stays proportional into the open jaws
+      return Math.max(2.4, base * (0.26 + 0.78 * (1 - Math.pow(v, 1.38))));
     }
 
     function cyclicDist(a, b) {
@@ -332,7 +332,7 @@
         const dPulse = cyclicDist(u, pulseU);
         const waveGlow = Math.exp(-(dPulse * dPulse) / (2 * 0.085 * 0.085));
         const glow = Math.min(1, waveGlow * 0.82);
-        const tailFade = u <= 0.58 ? 1 : Math.pow(Math.max(0, 1 - (u - 0.58) / 0.42), 1.45);
+        const tailFade = u <= 0.62 ? 1 : Math.pow(Math.max(0, 1 - (u - 0.62) / 0.38), 1.4);
 
         rings.push({ u, f, rad, pts, glow, tailFade });
       }
@@ -405,7 +405,7 @@
         const r1 = rings[i + 1];
         const r2 = rings[i + 2];
         const u = r0.u;
-        if (u > 0.96) continue;
+        if (u > 0.98) continue;
         const hexA = (0.3 + 0.4 * r0.glow) * r0.tailFade * globalOpacity;
         if (hexA <= 0.004) continue;
         const { r, g, b } = bodyPalette(u, r0.glow);
