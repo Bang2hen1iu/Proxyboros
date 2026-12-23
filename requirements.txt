@@ -1,0 +1,10 @@
+torch>=2.0
+numpy
+scipy
+potpourri3d
+cholespy
+PyYAML
+robust-laplacian
+chumpy
+# Optional (recommended for fast volumetric PVR evaluation; pure NumPy fallback is built in):
+# open3d

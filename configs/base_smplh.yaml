@@ -1,0 +1,41 @@
+# Proxyboros default configuration for SMPL-H (52-joint) rigged animations.
+# Run from the repository root. Leave frame_count unset for the full clip.
+frame_start: 0
+# frame_count: 100
+device: cuda
+savepath: results/${base_config_name}/${dataset}/${sample_name}
+pose_correction_path: deps/smplh/SMPLH_NEUTRAL.npz
+
+num_iters: 100
+max_collisions: 8
+
+# Mesh-Space Proxy Exploration (MSPE): differential GD with signed vertex TPE + curvature
+mesh_space_iters: 5
+mesh_space_lr: 0.001
+laplacian_alpha: 0.99
+curvature_weight: 1.0e+6
+ignore_tpose_collisions: false
+tpose_collision_whitelist_ring: 1
+virtual_topology_enabled: false
+virtual_topology_mode: point_cloud
+
+# Rig-Space Proxy-Guided Pose Adaptation (PGPA): Adam on cubic B-spline pose controls
+rig_space_iters: 5
+rig_space_lr: 0.01
+rig_space_lr_hold_rounds: 20
+rig_space_lr_end: 0.001
+sag_weight: 1.0
+pose_reg_weight: 0.005
+sag_normal_eps: 1.0e-8
+freeze_root_bone: true
+bspline_interval: 8
+bspline_degree: 3
+
+log_every: 5
+save_every: 50
+profile_stages: false
+build_compare_animation: true
+export_repaired_glb: false
+compare_fps: 16
+blender_binary: blender
+glb_export_yup: false

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/
+results/
+*.pt
+*.glb
+*.obj
+metrics.json
+evaluation_results.txt
